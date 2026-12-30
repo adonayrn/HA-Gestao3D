@@ -1,5 +1,8 @@
 # Mudanças
 
+## 1.3.3
+- Corrige a falha ao instalar pela loja: o Home Assistant tentava montar a pasta errada do repositório.
+
 ## 1.3.2
 - O app também é instalado e atualizado pela loja do Home Assistant, pelo endereço do repositório.
 - Ao trazer os dados de outra instalação do Home Assistant, cada pessoa continua com a mesma conta.

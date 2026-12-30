@@ -8,8 +8,8 @@ import { copyFileSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync }
 import { dirname, join, resolve } from 'node:path';
 
 const FONTE = 'homeassistant/gestao3d';
-/** Na fonte o nome é outro: o Home Assistant trataria como app qualquer pasta com `config.yaml`. */
-const MODELO = `${FONTE}/config.modelo.yaml`;
+/** Não pode começar com `config.`: a loja lê como app toda pasta com `config.*` em YAML ou JSON, até `config.modelo.yaml`. */
+const MODELO = `${FONTE}/modelo-config.yaml`;
 const DA_FONTE = ['Dockerfile', 'DOCS.md', 'README.md', 'CHANGELOG.md', 'icon.png', 'logo.png', 'translations/pt-BR.yaml', 'translations/en.yaml'];
 const PASTAS = { servidor: /\.ts$/, compartilhado: /\.ts$/, dist: /\.(html|js|css|svg|png|ico|woff2|webmanifest)$/ };
 /** Sem estes, a pasta copiada estaria incompleta. */

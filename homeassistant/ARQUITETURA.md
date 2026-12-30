@@ -3,19 +3,19 @@
 App local, instalado por pasta. O pacote é gerado no PC com as telas prontas e o aparelho só instala as dependências. O banco não muda de estrutura. `npm start` e `docker compose` continuam iguais.
 
 ## 1. Pastas e pacote
-- **`homeassistant/gestao3d/`**, fonte: `config.modelo.yaml`, `Dockerfile`, `DOCS.md`, `README.md`, `CHANGELOG.md`, `icon.png` (128x128), `logo.png` (250x100), `translations/pt-BR.yaml`, `translations/en.yaml`.
+- **`homeassistant/gestao3d/`**, fonte: `modelo-config.yaml`, `Dockerfile`, `DOCS.md`, `README.md`, `CHANGELOG.md`, `icon.png` (128x128), `logo.png` (250x100), `translations/pt-BR.yaml`, `translations/en.yaml`.
 - **`scripts/ha-pacote.ts`** (`npm run ha:pacote`): roda `npm run build` e monta a saída.
 - **`gestao3d/`**, saída, versionada: é a pasta que a loja do Home Assistant lê, junto do `repository.yaml` da raiz. Fica fora do Docker e do ESLint e não é editada à mão.
-- **Fonte não vira app:** ela se chama `config.modelo.yaml`. O Supervisor só procura `config.yaml`, `.yml` e `.json`; o script grava `config.yaml` apenas na saída.
+- **Fonte não vira app:** ela se chama `modelo-config.yaml`. O Supervisor só procura `config.yaml`, `.yml` e `.json`; o script grava `config.yaml` apenas na saída.
 - **Lista de permitidos**, sem regra de exclusão: `package.json`, `package-lock.json`, `servidor/**/*.ts`, `compartilhado/**/*.ts`, `dist/**` só com `.html .js .css .svg .png .ico .woff2 .webmanifest`, e os arquivos da fonte listados acima, um por um.
 - Em `servidor`, `compartilhado` e `dist`, outra extensão, nome iniciado por ponto ou link simbólico **interrompe** o script com o nome do arquivo. Falta de arquivo obrigatório também.
-- O script apaga e recria só `gestao3d`. A versão fica em `config.modelo.yaml`, sobe à mão e precisa ter o título `## <versão>` no `CHANGELOG.md`; senão, para. Sem versão nova, o Home Assistant oferece só "Reconstruir".
+- O script apaga e recria só `gestao3d`. A versão fica em `modelo-config.yaml`, sobe à mão e precisa ter o título `## <versão>` no `CHANGELOG.md`; senão, para. Sem versão nova, o Home Assistant oferece só "Reconstruir".
 - Exporta `montarPacote(raiz: string, saida: string): string[]` (caminhos relativos copiados) para os testes. O build e a chamada ficam sob `import.meta.main`.
 
-## 2. `config.modelo.yaml`
+## 2. `modelo-config.yaml`
 ```yaml
 name: Gestão 3D
-version: "1.3.2"
+version: "1.3.3"
 slug: gestao3d
 description: Estoque de filamentos e custo de impressão 3D
 arch: [aarch64, amd64]
@@ -191,7 +191,7 @@ Substitui o login próprio, o link da senha (itens 4 e 6) e a sessão do painel 
 - **Fora do Home Assistant** nada muda, e a marca `ha:` nunca é aceita como senha.
 
 ## 10. Divisão do trabalho
-**Backend:** `servidor/{ha,homeassistant,iniciar,index,config,copia,acessos,app}.ts`, `servidor/bambu/conexoes.ts`, `compartilhado/respostas.ts`, `scripts/ha-pacote.ts`, `homeassistant/gestao3d/{config.modelo.yaml,Dockerfile}`, `package.json` (só o script `ha:pacote`), `.gitignore`, `.dockerignore`, `eslint.config.js` (só acrescentar `pacote-ha`; no `.dockerignore`, também `homeassistant`), `testes/{homeassistant,ha-pacote,copia}.test.ts`. Começar pelo campo de `respostas.ts`.
+**Backend:** `servidor/{ha,homeassistant,iniciar,index,config,copia,acessos,app}.ts`, `servidor/bambu/conexoes.ts`, `compartilhado/respostas.ts`, `scripts/ha-pacote.ts`, `homeassistant/gestao3d/{modelo-config.yaml,Dockerfile}`, `package.json` (só o script `ha:pacote`), `.gitignore`, `.dockerignore`, `eslint.config.js` (só acrescentar `pacote-ha`; no `.dockerignore`, também `homeassistant`), `testes/{homeassistant,ha-pacote,copia}.test.ts`. Começar pelo campo de `respostas.ts`.
 
 **Frontend:** `tela/CopiaBanco.tsx`, `homeassistant/gestao3d/{DOCS,README,CHANGELOG}.md`, `translations/*.yaml`, `icon.png` e `logo.png` (a partir de `public/icone.svg`), `README.md` da raiz (seção "Home Assistant"). `tela/estilo.css` só se faltar uma classe. O `CHANGELOG.md` começa com `## 1.0.0`.
 

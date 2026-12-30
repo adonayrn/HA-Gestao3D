@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test, type TestContext } from 'node:test';
@@ -21,7 +22,7 @@ function preparar(t: TestContext) {
     writeFileSync(join(raiz, caminho), texto);
   };
   for (const n of [...DO_PROJETO, ...DA_FONTE.map((f) => `${FONTE}/${f}`)]) gravar(n);
-  gravar(`${FONTE}/config.modelo.yaml`, 'name: Teste\nversion: "1.2.3"\n');
+  gravar(`${FONTE}/modelo-config.yaml`, 'name: Teste\nversion: "1.2.3"\n');
   gravar(`${FONTE}/CHANGELOG.md`, '# Novidades\r\n\r\n## 1.2.3\r\n');
   for (const n of ['.env', '.env.impressora', 'dados/gestao3d.sqlite', 'apk/app.apk', 'testes/a.test.ts', `${FONTE}/rascunho.txt`]) gravar(n, 'PRIVADO');
   const saida = join(raiz, 'gestao3d');
@@ -63,7 +64,7 @@ test('link simbólico interrompe', (t) => {
 });
 
 test('falta de arquivo ou de título da versão interrompe', (t) => {
-  for (const falta of ['servidor/ha.ts', 'dist/index.html', 'package-lock.json', `${FONTE}/icon.png`, `${FONTE}/config.modelo.yaml`]) {
+  for (const falta of ['servidor/ha.ts', 'dist/index.html', 'package-lock.json', `${FONTE}/icon.png`, `${FONTE}/modelo-config.yaml`]) {
     const a = preparar(t);
     rmSync(join(a.raiz, falta));
     assert.throws(a.montar, (e: Error) => e.message === `Falta o arquivo ${falta}.`, falta);
@@ -71,13 +72,16 @@ test('falta de arquivo ou de título da versão interrompe', (t) => {
   const a = preparar(t);
   a.gravar(`${FONTE}/CHANGELOG.md`, '## 1.2.2\n');
   assert.throws(a.montar, /Falta o título "## 1\.2\.3"/);
-  a.gravar(`${FONTE}/config.modelo.yaml`, 'version: 1.2.3\n');
+  a.gravar(`${FONTE}/modelo-config.yaml`, 'version: 1.2.3\n');
   assert.throws(a.montar, /versão entre aspas/);
   assert.ok(!existsSync(a.saida));
 });
 
-test('a fonte não é um app: o Home Assistant só reconhece config.yaml, .yml ou .json', () => {
-  const nomes = readdirSync(join(import.meta.dirname, '..', FONTE));
-  assert.ok(nomes.includes('config.modelo.yaml'));
-  assert.deepEqual(nomes.filter((n) => /^config\.(ya?ml|json)$/.test(n)), []);
+test('a loja encontra só um app no repositório: a pasta gestao3d', () => {
+  const raiz = join(import.meta.dirname, '..');
+  const git = spawnSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: raiz, encoding: 'utf8' });
+  assert.equal(git.status, 0, git.stderr);
+  // A mesma busca do Supervisor: `**/config.*`, com estas terminações, fora de pastas ocultas.
+  const apps = git.stdout.split('\n').filter((n) => /(^|\/)config\.([^/]*\.)?(ya?ml|json)$/.test(n) && !/(^|\/)\./.test(n) && existsSync(join(raiz, n)));
+  assert.deepEqual(apps, ['gestao3d/config.yaml']);
 });

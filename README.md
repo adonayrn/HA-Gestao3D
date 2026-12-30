@@ -64,7 +64,7 @@ O sistema também roda no Home Assistant OS, e este repositório é uma loja de 
 Ou, na loja de apps, abra o menu de três pontos > "Repositórios" e cole `https://github.com/adonayrn/HA-Gestao3D`. Depois, instale o "Gestão 3D".
 
 Para publicar uma versão:
-1. Aumente a `version` em `homeassistant/gestao3d/config.modelo.yaml` e acrescente o título dela no `CHANGELOG.md` da mesma pasta.
+1. Aumente a `version` em `homeassistant/gestao3d/modelo-config.yaml` e acrescente o título dela no `CHANGELOG.md` da mesma pasta.
 2. Rode `npm run ha:pacote`. Ele recria a pasta `gestao3d`, que é a lida pela loja. Não a edite à mão.
 3. Envie tudo no mesmo commit.
 
