@@ -1,0 +1,15 @@
+configuration:
+  admin_email:
+    name: Administrator email (optional)
+    description: "Can be left empty: the administrator is the Home Assistant one. Only needed when importing a database with more than one administrator: enter the email the owner used."
+  endereco:
+    name: Access address
+    description: "Home Assistant IP with the port, such as http://192.168.0.10:3000. Reserve the IP in your router."
+  segredo:
+    name: Secret (optional)
+    description: "Only when bringing data from your computer: the BETTER_AUTH_SECRET value. It can be cleared after the first start. Empty: one is created."
+  importar_banco:
+    name: Wait for a database to import
+    description: With no database, it only starts once the copy is in the importar folder. Never replaces an existing database.
+network:
+  3000/tcp: Web interface. If you change the port, also change the Access address.

@@ -1,0 +1,12 @@
+node_modules
+dist
+pacote-ha
+gestao3d
+homeassistant
+dados
+.env
+.env.*
+.git
+.claude
+testes
+*.md

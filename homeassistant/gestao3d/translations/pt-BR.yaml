@@ -1,0 +1,15 @@
+configuration:
+  admin_email:
+    name: E-mail do administrador (opcional)
+    description: "Pode ficar vazio: o administrador é o do Home Assistant. Só é preciso ao trazer um banco com mais de um administrador: informe o e-mail que o proprietário usava."
+  endereco:
+    name: Endereço de acesso
+    description: "IP do Home Assistant com a porta, como http://192.168.0.10:3000. Fixe o IP no roteador."
+  segredo:
+    name: Segredo (opcional)
+    description: "Só para trazer os dados do computador: o valor de BETTER_AUTH_SECRET. Depois do primeiro início, pode apagar. Vazio: o sistema cria um."
+  importar_banco:
+    name: Esperar o banco para importar
+    description: Sem banco, o sistema só inicia depois que a cópia estiver na pasta importar. Nunca substitui um banco existente.
+network:
+  3000/tcp: Telas. Se mudar a porta, mude também o Endereço de acesso.

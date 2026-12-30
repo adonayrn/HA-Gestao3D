@@ -1,0 +1,8 @@
+node_modules/
+/dist/
+pacote-ha/
+dados/
+.env
+.env.*
+!.env.example
+*.log

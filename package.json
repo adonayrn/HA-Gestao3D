@@ -1,0 +1,43 @@
+{
+  "name": "gestao3d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gestão de filamentos e custo de impressão 3D",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "configurar": "node scripts/configurar.ts",
+    "rede": "node --env-file=.env scripts/rede.ts",
+    "link-acesso": "node --env-file=.env scripts/link-acesso.ts",
+    "dev:servidor": "node --env-file=.env --watch servidor/index.ts",
+    "dev:tela": "vite",
+    "build": "vite build",
+    "ha:pacote": "node scripts/ha-pacote.ts",
+    "start": "node --env-file=.env servidor/index.ts",
+    "test": "node --test \"testes/**/*.test.ts\"",
+    "lint": "eslint .",
+    "tipos": "tsc --noEmit",
+    "verificar": "npm run lint && npm run tipos && npm test && npm run build"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "better-auth": "^1.7.31",
+    "hono": "^5.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5"
+  }
+}

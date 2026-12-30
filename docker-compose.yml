@@ -1,0 +1,14 @@
+services:
+  gestao3d:
+    build: .
+    env_file: .env
+    # Só este computador acessa a porta. Na internet, coloque um proxy com HTTPS na frente.
+    ports: ['127.0.0.1:3000:3000']
+    volumes: ['dados:/app/dados']
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+volumes:
+  dados:

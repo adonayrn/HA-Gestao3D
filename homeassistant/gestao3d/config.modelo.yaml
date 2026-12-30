@@ -1,0 +1,36 @@
+name: Gestão 3D
+version: "1.3.2"
+slug: gestao3d
+description: Estoque de filamentos e custo de impressão 3D
+url: https://github.com/adonayrn/HA-Gestao3D
+arch: [aarch64, amd64]
+startup: application
+boot: auto
+init: true
+ports:
+  3000/tcp: 3000
+# Atalho na barra lateral. A porta 3000 continua, para abrir pelo endereço direto na rede de casa.
+ingress: true
+ingress_port: 8099
+ingress_stream: true
+panel_icon: mdi:printer-3d-nozzle
+panel_title: Gestão 3D
+panel_admin: false
+# Para ler os usuários e conferir a senha deles. A primeira dá ao app acesso de administrador no Home Assistant.
+homeassistant_api: true
+auth_api: true
+watchdog: "http://[HOST]:[PORT:3000]/api/saude"
+map:
+  - type: app_config
+    read_only: false
+# Com o app parado, o banco é copiado inteiro. As cópias do Admin ficam fora: o backup já leva o banco.
+backup: cold
+backup_exclude: ["copias/*", "importar/*"]
+# O endereço fica sem padrão: o Home Assistant exige o preenchimento antes de iniciar.
+options:
+  importar_banco: false
+schema:
+  admin_email: email?
+  endereco: url
+  segredo: password?
+  importar_banco: bool
